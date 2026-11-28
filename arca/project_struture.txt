@@ -1,0 +1,35 @@
+rl-env/
+├── engine/                  # C++ core, no Raylib dependency here
+│   ├── PhysicsWorld.h/.cpp      # step(), gravity/friction, integration
+│   ├── Agent.h/.cpp              # position, velocity, mass, collider
+│   ├── Obstacle.h/.cpp           # static/dynamic obstacles
+│   ├── CollisionSystem.h/.cpp    # broad/narrow phase
+│   └── EnvConfig.h               # struct: friction, gravity, obs mode, difficulty tier
+│
+├── render/                  # Raylib-only, visualization layer
+│   ├── Renderer.h/.cpp           # draws agent/obstacles/HUD
+│   └── main_visual.cpp           # standalone playable/debug window
+│
+├── rl_interface/            # the C++/Python bridge
+│   ├── EnvAPI.h/.cpp              # reset(), step(action), getObservation(), getReward()
+│   └── bindings.cpp               # pybind11 module exposing EnvAPI to Python
+│
+├── python/
+│   ├── gym_wrapper.py             # Gymnasium Env subclass wrapping the C++ binding
+│   ├── train_ppo.py
+│   ├── train_td3.py
+│   ├── train_sac.py
+│   ├── evaluate.py                # multi-seed runs, metric logging
+│   └── analysis/
+│       ├── plot_learning_curves.py
+│       └── compute_metrics.py     # convergence threshold, variance, sample efficiency
+│
+├── configs/
+│   ├── baseline.yaml
+│   ├── curvature.yaml
+│   ├── friction.yaml
+│   └── partial_obs.yaml
+│
+└── results/
+    ├── logs/                      # per-seed training logs
+    └── figures/

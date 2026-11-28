@@ -1,0 +1,5 @@
+# Editor (clangd) configuration. Tells the editor how the project is built,
+# so it can find raylib, pybind11 and every header. The build folder must have been
+# configured at least once (cmake -S . -B build55 ...), which writes compile_commands.json.
+CompileFlags:
+  CompilationDatabase: build55
